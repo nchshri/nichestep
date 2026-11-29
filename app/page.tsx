@@ -1,69 +1,124 @@
 import Image from "next/image";
+import CodeRain from "./code-rain";
+import About from "./sections/about";
+import Contact from "./sections/contact";
+import Experience from "./sections/experience";
+
+// Sizes are taken from the 1639×934 Figma frame and expressed in vw
+// (1vw ≈ 16.39 design px) so the page scales like the original design.
+const navItems = [
+  { href: "#about", label: "about", src: "/home/nav-about.svg", width: 190 },
+  {
+    href: "#experience",
+    label: "experience",
+    src: "/home/nav-experience.svg",
+    width: 310,
+  },
+  {
+    href: "#contact",
+    label: "contact",
+    src: "/home/nav-contact.svg",
+    width: 238,
+  },
+];
+
+const NAV_HEIGHT = 58;
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <main className="w-full overflow-x-hidden bg-white">
+      <section
+        id="home"
+        className="relative min-h-screen w-full overflow-hidden"
+      >
+        {/* Waves */}
+        <svg
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[45%] w-full md:inset-0 md:h-full"
+          viewBox="0 0 1639 934"
+          preserveAspectRatio="none"
+        >
+          {/* Shifted toward the right edge (x' = 245.85 + 0.85x); matches the about section */}
+          <g transform="translate(245.85 0) scale(0.85 1)">
+            <path
+              d="M395.018 934C393.485 804.991 491.593 558.03 896.289 507.48C1300.99 456.929 1392.96 173.767 1388.36 0H1639V934H395.018Z"
+              fill="#98B5E8"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {/* Flowing currents through the light-blue band */}
+            <g
+              fill="none"
+              stroke="white"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            >
+              <path
+                className="wave-current"
+                d="M466.4 934C474.9 780.7 610.8 585 973.3 523.2C1336.6 461.2 1416.3 173.8 1412.2 0"
+                pathLength={1000}
+                strokeWidth={2.5}
+                strokeDasharray="70 45 12 45"
+                strokeOpacity={0.7}
+                vectorEffect="non-scaling-stroke"
+              />
+              <path
+                className="wave-current"
+                d="M542.6 934C561.8 754.8 738 613.8 1055.4 540C1374.6 465.7 1441.3 173.8 1437.6 0"
+                pathLength={1000}
+                strokeWidth={2}
+                strokeDasharray="40 60 90 50"
+                strokeOpacity={0.5}
+                vectorEffect="non-scaling-stroke"
+                style={{ animationDuration: "26s" }}
+              />
+            </g>
+            <path
+              d="M633 934C665 724 889 648 1153 560C1419.68 471.107 1470.89 173.767 1467.74 0H1639V934H633Z"
+              fill="#0F2FD0"
+            />
+          </g>
+        </svg>
+
+        {/* Typing code inside the dark-blue wave */}
+        <CodeRain className="absolute inset-x-0 bottom-0 h-[45%] w-full md:inset-0 md:h-full" />
+
+        <div className="relative z-10 px-6 pt-10 md:px-0 md:pt-[3.9vw] md:pl-[3.9vw]">
+          <h1>
+            <Image
+              src="/home/title.svg"
+              alt="Shriya Nichenametla"
+              width={796}
+              height={242}
+              priority
+              className="h-auto w-full max-w-[796px] md:w-[48.6vw] md:max-w-none"
+            />
+          </h1>
+
+          <nav
+            aria-label="Main"
+            className="mt-12 flex flex-col gap-4 md:mt-[3.6vw] md:ml-[1.2vw] md:gap-[1.1vw]"
           >
-            Documentation
-          </a>
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="w-fit transition-transform duration-200 hover:translate-x-1.5 focus-visible:translate-x-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F2FD0]"
+              >
+                <Image
+                  src={item.src}
+                  alt={item.label}
+                  width={item.width}
+                  height={NAV_HEIGHT}
+                  className="h-11 w-auto md:h-[3.54vw]"
+                />
+              </a>
+            ))}
+          </nav>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <About />
+      <Experience />
+      <Contact />
+    </main>
   );
 }

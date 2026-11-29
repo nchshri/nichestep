@@ -24,3 +24,37 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes code-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.code-cursor {
+  animation: code-cursor-blink 1s steps(1) infinite;
+}
+
+/* Wave decorations */
+@keyframes wave-current {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+.wave-current {
+  animation: wave-current 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-current,
+  .code-cursor {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
