@@ -3,6 +3,7 @@ import CodeRain from "./code-rain";
 import About from "./sections/about";
 import Contact from "./sections/contact";
 import Experience from "./sections/experience";
+import Fun from "./sections/fun";
 
 // Sizes are taken from the 1639×934 Figma frame and expressed in vw
 // (1vw ≈ 16.39 design px) so the page scales like the original design.
@@ -118,6 +119,7 @@ export default function Home() {
 
       <About />
       <Experience />
+      <Fun />
       <Contact />
     </main>
   );

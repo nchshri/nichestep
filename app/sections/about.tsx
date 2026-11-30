@@ -144,21 +144,21 @@ export default function About() {
         </div>
 
         {/* Education sits in the white space left of the wave on desktop */}
-        <div className="mt-10 font-mono text-[#0F2FD0] md:mt-[2.5vw] md:w-[17vw]">
-          <p className="flex items-center gap-2 text-sm font-semibold text-[#B8962A] md:text-[clamp(12px,0.9vw,16px)]">
+        <div className="mt-10 font-mono text-[#0F2FD0] md:mt-[2.5vw] md:w-[26vw]">
+          <p className="flex items-center gap-2 text-base font-semibold text-[#B8962A] md:text-[clamp(14px,1.1vw,20px)]">
             <Image
               src="/home/icon-star.svg"
               alt=""
               width={56}
               height={56}
-              className="h-5 w-5"
+              className="h-5 w-5 md:h-[1.4vw] md:w-[1.4vw]"
             />
             education
           </p>
-          <p className="mt-3 text-lg font-semibold md:text-[clamp(15px,1.25vw,22px)]">
+          <p className="mt-3 text-xl font-semibold md:text-[clamp(18px,1.7vw,30px)]">
             purdue university
           </p>
-          <p className="mt-1 leading-relaxed md:text-[clamp(12px,0.9vw,16px)]">
+          <p className="mt-1 text-lg leading-relaxed md:text-[clamp(14px,1.2vw,21px)]">
             b.s. computer science
             <br />
             software engineering track
@@ -167,10 +167,10 @@ export default function About() {
               may 2028 · west lafayette, in
             </span>
           </p>
-          <p className="mt-3 leading-relaxed md:text-[clamp(12px,0.9vw,16px)]">
+          <p className="mt-3 text-lg leading-relaxed md:text-[clamp(14px,1.2vw,21px)]">
             certificate in applications of data science
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-[#5F80C8] md:text-[clamp(11px,0.8vw,14px)]">
+          <p className="mt-3 text-base leading-relaxed text-[#5F80C8] md:text-[clamp(13px,1.05vw,19px)]">
             coursework: data structures &amp; algorithms, object-oriented
             programming, systems programming, computer architecture,
             database-driven web development, software engineering
